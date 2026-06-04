@@ -5,6 +5,7 @@ Training models script for Flares linguistic tasks: 5W1H token classification an
 import argparse
 import json
 import os
+import sys
 import torch
 from torch.utils.data import Dataset
 from transformers import (
@@ -797,3 +798,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Some trainer dependencies keep non-daemon worker threads alive after saving.
+    # This script is used from create_models.sh, so force the CLI process to exit.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

@@ -109,8 +109,8 @@ def main():
         gss.split(df, groups=df["journey_id"])
     )
 
-    train_df = df.iloc[train_idx]
-    val_df = df.iloc[test_idx]
+    train_df = df.iloc[train_idx].copy()
+    val_df = df.iloc[test_idx].copy()
 
 
     # === 4. Preprocessing (fit on train only) ===
@@ -167,7 +167,7 @@ def main():
             random_state=args.random_state
         ),
         "catboost": CatBoostRegressor(
-            iterations=3000,
+            iterations=args.ct_max_iter,
             learning_rate=args.ct_learning_rate,
             depth=args.ct_max_depth,
             loss_function="MAE",

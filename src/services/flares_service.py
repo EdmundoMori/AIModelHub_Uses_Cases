@@ -214,7 +214,7 @@ class FlaresModels:
         ReliabilitySample objects.
         """
         model_type = self.get_model_type(model_name)
-        if model_type == "wh":
+        if model_type == "5w1h":
             return self.predict_wh_batch(model_name, payload, max_length=max_length)
         return self.predict_reliability_batch(model_name, payload, max_length=max_length)
 

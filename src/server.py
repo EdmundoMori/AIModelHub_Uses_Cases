@@ -3,7 +3,7 @@
 This FastAPI server dynamically registers model endpoints for flares linguistic models and mobility travel time models.
 """
 
-from typing import List
+from typing import Any, Dict, List
 from fastapi import FastAPI
 from src.schemas.schemas import TextRequest, ReliabilitySample
 from src.services.flares_service import flares_models

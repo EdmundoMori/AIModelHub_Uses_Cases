@@ -1,10 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 fastapi
 uvicorn
 pandas
 numpy
 scikit-learn
-transformers
-torch
+transformers==4.46.3
+torch==2.5.1+cpu
+sentencepiece
 shapely
 joblib
 lightgbm
@@ -15,3 +17,4 @@ networkx
 dgl
 accelerate
 catboost
+requests
